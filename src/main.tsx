@@ -8,6 +8,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Layout } from "./modules/navigation/layout";
 import { HomePage } from "./modules/home/home-page";
 import { ProductsPage } from "./modules/products/products-page";
+import { HomepageProvider } from "./providers/HomepageProvider";
 
 // Create a client
 const queryClient = new QueryClient({
@@ -26,7 +27,11 @@ const router = createBrowserRouter([
       {
         path: "/",
 
-        element: <HomePage />,
+        element: (
+          <HomepageProvider>
+            <HomePage />
+          </HomepageProvider>
+        ),
       },
       {
         path: "/products",
@@ -43,5 +48,5 @@ createRoot(root).render(
     <QueryClientProvider client={queryClient}>
       <RouterProvider router={router} />
     </QueryClientProvider>
-  </StrictMode>
+  </StrictMode>,
 );
